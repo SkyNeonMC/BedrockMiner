@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "bedrockminer",
+  "version": "${version}",
+  "name": "Bedrock Miner",
+  "environment": "client",
+  "mixins": ["bedrockminer.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25"
+  }
+}
