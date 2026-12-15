@@ -1,6 +1,6 @@
 package com.bedrockminer.mixin;
 
-import com.bedrockminer.ui.MinerScreen;
+import com.bedrockminer.ui.MinerKeys;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Options;
 import org.spongepowered.asm.mixin.Final;
@@ -19,7 +19,8 @@ abstract class OptionsMixin {
 
     @Inject(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Options;load()V"))
     private void addMinerKey(CallbackInfo callback) {
-        keyMappings = Arrays.copyOf(keyMappings, keyMappings.length + 1);
-        keyMappings[keyMappings.length - 1] = MinerScreen.OPEN;
+        int index = keyMappings.length;
+        keyMappings = Arrays.copyOf(keyMappings, index + MinerKeys.ALL.size());
+        for (KeyMapping binding : MinerKeys.ALL) keyMappings[index++] = binding;
     }
 }

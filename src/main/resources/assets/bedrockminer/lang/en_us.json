@@ -1,3 +1,5 @@
 {
-  "key.bedrockminer.open": "Open Bedrock Miner settings"
+  "key.bedrockminer.open": "Open Bedrock Miner settings",
+  "key.bedrockminer.toggle": "Toggle Bedrock Miner",
+  "key.bedrockminer.mine": "Mine bedrock or queue target"
 }

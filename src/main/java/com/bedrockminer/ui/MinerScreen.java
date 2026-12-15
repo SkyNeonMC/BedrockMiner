@@ -1,9 +1,7 @@
 package com.bedrockminer.ui;
 
 import com.bedrockminer.Settings;
-import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
@@ -17,15 +15,11 @@ import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 
 public final class MinerScreen extends Screen {
-    public static final KeyMapping OPEN = new KeyMapping("key.bedrockminer.open", InputConstants.KEY_B,
-            KeyMapping.Category.MISC);
     private static final int WIDTH = 280;
     private static final int COLUMN = 137;
     private final Settings settings = Settings.INSTANCE;
     private final ItemStack icon = minecraft.level == null ? ItemStack.EMPTY : new ItemStack(Items.BEDROCK);
     private int left, top;
-    private boolean listening;
-    private Button binding;
     private Button batch;
 
     public MinerScreen() {
@@ -55,10 +49,9 @@ public final class MinerScreen extends Screen {
         toggle(143, 104, COLUMN, "显示进度", "工作时在左上角显示当前步骤、等待数量和累计成功次数。",
                 () -> settings.showProgress, value -> settings.showProgress = value);
 
-        binding = addRenderableWidget(Button.builder(keyLabel(), button -> {
-            listening = !listening;
-            button.setMessage(keyLabel());
-        }).bounds(left, top + 156, COLUMN, 20).build());
+        var keyLabel = Component.literal("修改快捷键  ").append(MinerKeys.OPEN.getTranslatedKeyMessage());
+        addRenderableWidget(Button.builder(keyLabel, button -> minecraft.gui.setScreen(new KeybindScreen(this)))
+                .bounds(left, top + 156, COLUMN, 20).build());
         addRenderableWidget(Button.builder(Component.literal("完成"), button -> onClose())
                 .bounds(left + 143, top + 156, COLUMN, 20).build());
     }
@@ -77,24 +70,9 @@ public final class MinerScreen extends Screen {
                 .withStyle(on ? ChatFormatting.GREEN : ChatFormatting.GRAY));
     }
 
-    private Component keyLabel() {
-        if (listening) return Component.literal("请按下新按键").withStyle(ChatFormatting.YELLOW);
-        return Component.literal("设置快捷键  ").append(OPEN.getTranslatedKeyMessage());
-    }
-
     @Override
     public boolean keyPressed(KeyEvent event) {
-        if (listening) {
-            if (!event.isEscape()) {
-                OPEN.setKey(InputConstants.getKey(event));
-                KeyMapping.resetMapping();
-                minecraft.options.save();
-            }
-            listening = false;
-            binding.setMessage(keyLabel());
-            return true;
-        }
-        if (OPEN.matches(event)) {
+        if (MinerKeys.OPEN.matches(event)) {
             onClose();
             return true;
         }
@@ -103,7 +81,6 @@ public final class MinerScreen extends Screen {
 
     private String hint() {
         if (settings.saveFailed) return "保存失败，请检查配置目录权限";
-        if (listening) return "按 Esc 取消修改";
         if (!settings.enabled) return "模组已关闭";
         if (!settings.automatic) return "左键点击已通电的朝上活塞，潜行取消";
         return settings.batch ? "手持活塞开始，左键追加目标，潜行取消" : "手持普通活塞左键点击基岩，潜行取消";

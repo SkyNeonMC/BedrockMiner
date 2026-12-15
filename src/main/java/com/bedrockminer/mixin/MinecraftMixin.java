@@ -1,7 +1,7 @@
 package com.bedrockminer.mixin;
 
 import com.bedrockminer.logic.Miner;
-import com.bedrockminer.ui.MinerScreen;
+import com.bedrockminer.ui.MinerKeys;
 
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;
@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class MinecraftMixin {
     @Inject(method = "startAttack", at = @At("HEAD"), cancellable = true)
     private void onAttack(CallbackInfoReturnable<Boolean> callback) {
-        if (Miner.start(Minecraft.getInstance())) callback.setReturnValue(false);
+        if (Miner.onAttack(Minecraft.getInstance())) callback.setReturnValue(false);
     }
 
     @Inject(method = "continueAttack", at = @At("HEAD"), cancellable = true)
@@ -25,11 +25,7 @@ abstract class MinecraftMixin {
     @Inject(method = "tick", at = @At("TAIL"))
     private void tickMiner(CallbackInfo callback) {
         Minecraft mc = Minecraft.getInstance();
-        while (MinerScreen.OPEN.consumeClick()) {
-            if (mc.player != null && mc.gui.screen() == null && mc.gui.overlay() == null) {
-                mc.gui.setScreen(new MinerScreen());
-            }
-        }
+        MinerKeys.handleInput(mc);
         Miner.tick(mc);
     }
 }

@@ -70,12 +70,17 @@ public final class Miner {
         return job != null;
     }
 
-    public static boolean start(Minecraft mc) {
+    public static boolean onAttack(Minecraft mc) {
+        if (!active() && settings.automatic && mc.player.getMainHandItem().getItem() != Items.PISTON) return false;
+        return startTarget(mc);
+    }
+
+    public static boolean startTarget(Minecraft mc) {
         if (!settings.enabled || mc.gameMode.getPlayerMode() != GameType.SURVIVAL
                 || mc.player.isShiftKeyDown() || !(mc.hitResult instanceof BlockHitResult hit)
                 || hit.getType() != HitResult.Type.BLOCK) return active();
 
-        BlockPos pos = hit.getBlockPos();
+        BlockPos pos = hit.getBlockPos().immutable();
         BlockState block = mc.level.getBlockState(pos);
         if (active()) {
             if (settings.automatic && settings.batch && block.getBlock() == Blocks.BEDROCK
@@ -103,7 +108,7 @@ public final class Miner {
             }
             return false;
         }
-        if (mc.player.getMainHandItem().getItem() != Items.PISTON || block.getBlock() != Blocks.BEDROCK) return false;
+        if (block.getBlock() != Blocks.BEDROCK) return false;
         job = plan(mc, pos, new ArrayDeque<>());
         if (job == null) mc.player.sendOverlayMessage(Component.literal("上方需留两格空气，旁边需有拉杆落脚点"));
         else job.publish();
