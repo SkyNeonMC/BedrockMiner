@@ -20,13 +20,19 @@ abstract class HudMixin {
         Minecraft mc = Minecraft.getInstance();
         if (mc.gui.hud.isHidden() || mc.gui.screen() != null) return;
 
-        String stage = progress.label() + "  " + progress.stage() + "/" + progress.stages();
-        String stats = "等待 " + progress.waiting().size() + "   累计成功 " + Settings.INSTANCE.successes + " 次";
-        int width = Math.max(mc.font.width(stage), mc.font.width(stats));
-        graphics.fill(6, 6, width + 18, 45, 0xC018181C);
-        graphics.text(mc.font, stage, 12, 11, 0xFFFFFFFF);
-        graphics.fill(12, 24, 12 + width, 27, 0xFF55555A);
-        graphics.fill(12, 24, 12 + width * progress.stage() / progress.stages(), 27, 0xFF61E7CB);
-        graphics.text(mc.font, stats, 12, 32, 0xFFDEDEDE);
+        var pos = progress.target();
+        String coordinates = progress.type() + "   " + pos.getX() + "  " + pos.getY() + "  " + pos.getZ();
+        String step = progress.stage() + "/" + progress.stages();
+        String stats = "完成 " + progress.completed() + "   等待 " + progress.waiting().size();
+        if (progress.skipped() > 0) stats += "   跳过 " + progress.skipped();
+        stats += "   累计 " + progress.total();
+        int width = Math.max(128, Math.max(mc.font.width(stats), mc.font.width(coordinates)));
+        graphics.fill(6, 6, width + 20, 59, 0xE5131923);
+        graphics.text(mc.font, progress.label(), 13, 12, 0xFFF2F6FA, false);
+        graphics.text(mc.font, step, 13 + width - mc.font.width(step), 12, 0xFF69E3C3, false);
+        graphics.fill(13, 25, 13 + width, 28, 0xFF455361);
+        graphics.fill(13, 25, 13 + width * progress.stage() / progress.stages(), 28, 0xFF69E3C3);
+        graphics.text(mc.font, coordinates, 13, 33, 0xFFB0BCC9, false);
+        graphics.text(mc.font, stats, 13, 45, 0xFFF2F6FA, false);
     }
 }

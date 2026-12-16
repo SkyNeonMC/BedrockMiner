@@ -10,33 +10,52 @@ import net.minecraft.network.chat.Component;
 import java.util.List;
 
 public final class MinerKeys {
-    public static final KeyMapping OPEN = new KeyMapping("key.bedrockminer.open", InputConstants.KEY_B,
-            KeyMapping.Category.MISC);
-    private static final KeyMapping TOGGLE = new KeyMapping("key.bedrockminer.toggle", InputConstants.UNKNOWN.getValue(),
-            KeyMapping.Category.MISC);
-    private static final KeyMapping MINE = new KeyMapping("key.bedrockminer.mine", InputConstants.UNKNOWN.getValue(),
-            KeyMapping.Category.MISC);
+    public static final KeyMapping OPEN = mapping("open", InputConstants.KEY_B);
+    private static final KeyMapping TOGGLE = mapping("toggle", InputConstants.UNKNOWN.getValue());
+    static final KeyMapping MINE = mapping("mine", InputConstants.UNKNOWN.getValue());
     public static final List<KeyMapping> ALL = List.of(OPEN, TOGGLE, MINE);
 
     private MinerKeys() {}
 
+    private static KeyMapping mapping(String name, int key) {
+        return new KeyMapping("key.bedrockminer." + name, key, KeyMapping.Category.MISC);
+    }
+
+    static String label(KeyMapping mapping) {
+        if (mapping == OPEN) return "打开设置";
+        if (mapping == TOGGLE) return "模组总开关";
+        return "破除 / 追加目标";
+    }
+
+    private static boolean clicked(KeyMapping key) {
+        // Coalesce repeated events in one tick so a toggle cannot undo itself.
+        boolean pressed = false;
+        while (key.consumeClick()) pressed = true;
+        return pressed;
+    }
+
     public static void handleInput(Minecraft mc) {
-        for (KeyMapping key : ALL) {
-            while (key.consumeClick()) {
-                if (mc.player == null || mc.gameMode == null || mc.gui.screen() != null || mc.gui.overlay() != null) {
-                    continue;
-                }
-                if (key == OPEN) {
-                    mc.gui.setScreen(new MinerScreen());
-                } else if (key == TOGGLE) {
-                    Settings settings = Settings.INSTANCE;
-                    settings.enabled = !settings.enabled;
-                    settings.save();
-                    mc.player.sendOverlayMessage(Component.literal(settings.enabled ? "破基岩已开启" : "破基岩已关闭"));
-                } else if (Settings.INSTANCE.enabled) {
-                    Miner.startTarget(mc);
-                }
-            }
+        boolean open = clicked(OPEN);
+        boolean toggle = clicked(TOGGLE);
+        boolean mine = clicked(MINE);
+        if (!open && !toggle && !mine) return;
+        if (mc.player == null || mc.level == null || mc.gameMode == null
+                || mc.gui.screen() != null || mc.gui.overlay() != null) return;
+        if (open) {
+            mc.gui.setScreen(new MinerScreen());
+            return;
+        }
+
+        Settings settings = Settings.INSTANCE;
+        if (toggle) {
+            settings.enabled = !settings.enabled;
+            settings.save();
+            mc.player.sendOverlayMessage(Component.literal(settings.enabled ? "模组已开启" : "模组已关闭"));
+        } else if (!settings.enabled) {
+            mc.player.sendOverlayMessage(Component.literal("模组已关闭"));
+        } else if (!Miner.startTarget(mc)) {
+            String hint = settings.automatic ? "请在生存模式下瞄准末地传送门框架或基岩" : "请瞄准目标上由拉杆供电的朝上活塞";
+            mc.player.sendOverlayMessage(Component.literal(hint));
         }
     }
 }
