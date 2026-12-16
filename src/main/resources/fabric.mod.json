@@ -3,7 +3,15 @@
   "id": "bedrockminer",
   "version": "${version}",
   "name": "Bedrock Miner",
+  "description": "Break End portal frames and bedrock. Use the sliders at the top right to configure the mod or change key bindings.",
+  "contact": {
+    "homepage": "https://github.com/SkyNeonMC/BedrockMiner",
+    "sources": "https://github.com/SkyNeonMC/BedrockMiner"
+  },
   "environment": "client",
+  "entrypoints": {
+    "modmenu": ["com.bedrockminer.ui.ModMenuIntegration"]
+  },
   "mixins": ["bedrockminer.mixins.json"],
   "depends": {
     "fabricloader": ">=0.20.1",

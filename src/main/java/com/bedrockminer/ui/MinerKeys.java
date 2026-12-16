@@ -42,7 +42,7 @@ public final class MinerKeys {
         if (mc.player == null || mc.level == null || mc.gameMode == null
                 || mc.gui.screen() != null || mc.gui.overlay() != null) return;
         if (open) {
-            mc.gui.setScreen(new MinerScreen());
+            mc.gui.setScreen(new MinerScreen(null));
             return;
         }
 

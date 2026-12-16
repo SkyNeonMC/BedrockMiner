@@ -1,4 +1,6 @@
 {
+  "modmenu.summaryTranslation.bedrockminer": "破除末地传送门框架和基岩。",
+  "modmenu.descriptionTranslation.bedrockminer": "支持破除空门框、已插眼的末地传送门框架和基岩。\n\n点击右上角的滑杆图标，调整作业设置或修改快捷键。游戏内默认按 B 打开设置。",
   "key.bedrockminer.open": "打开末地门框与基岩设置",
   "key.bedrockminer.toggle": "切换末地门框与基岩总开关",
   "key.bedrockminer.mine": "破除门框、基岩或追加目标"

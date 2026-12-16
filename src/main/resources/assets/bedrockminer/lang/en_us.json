@@ -1,4 +1,5 @@
 {
+  "modmenu.summaryTranslation.bedrockminer": "Break End portal frames and bedrock.",
   "key.bedrockminer.open": "Open Bedrock Miner settings",
   "key.bedrockminer.toggle": "Toggle Bedrock Miner",
   "key.bedrockminer.mine": "Mine an End portal frame or bedrock, or queue a target"

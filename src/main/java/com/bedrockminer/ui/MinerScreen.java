@@ -1,12 +1,13 @@
 package com.bedrockminer.ui;
 
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.item.Items;
 
 public final class MinerScreen extends MinerPanel {
     private PanelButton batch;
 
-    public MinerScreen() {
-        super(false);
+    public MinerScreen(Screen parent) {
+        super(parent, false);
     }
 
     @Override

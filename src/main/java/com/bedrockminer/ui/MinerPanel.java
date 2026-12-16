@@ -24,11 +24,13 @@ abstract class MinerPanel extends Screen {
     private final ItemStack piston = icon(Items.PISTON);
     private final ItemStack lever = icon(Items.LEVER);
     private final Hotbar hotbar;
+    private final Screen parent;
     private final boolean keys;
     int left, top, span;
 
-    MinerPanel(boolean keys) {
+    MinerPanel(Screen parent, boolean keys) {
         super(Component.literal("末地门框与基岩"));
+        this.parent = parent;
         this.keys = keys;
         hotbar = minecraft.player == null ? null : new Hotbar(minecraft.player.getInventory());
     }
@@ -47,10 +49,10 @@ abstract class MinerPanel extends Screen {
 
         int half = (span - 4) / 2;
         button(0, 30, half, 21, "作业设置", Style.TAB, b -> {
-            if (keys) minecraft.gui.setScreen(new MinerScreen());
+            if (keys) minecraft.gui.setScreen(new MinerScreen(parent));
         }).select(!keys);
         button(half + 4, 30, half, 21, "快捷键", Style.TAB, b -> {
-            if (!keys) minecraft.gui.setScreen(new KeybindScreen());
+            if (!keys) minecraft.gui.setScreen(new KeybindScreen(parent));
         }).select(keys);
 
         addControls();
@@ -77,6 +79,11 @@ abstract class MinerPanel extends Screen {
     }
 
     @Override
+    public void onClose() {
+        minecraft.gui.setScreen(parent);
+    }
+
+    @Override
     public boolean keyPressed(KeyEvent event) {
         if (!MinerKeys.OPEN.matches(event)) return super.keyPressed(event);
         onClose();
@@ -98,13 +105,15 @@ abstract class MinerPanel extends Screen {
         g.outline(left - 12, top - 10, span + 24, 224, 0xFF52606E);
         g.item(frame, left, top + 4);
         g.item(bedrock, left + 18, top + 4);
-        g.text(font, title, left + 42, top + 8, TEXT, false);
+        g.text(font, title, left + (frame.isEmpty() ? 0 : 42), top + 8, TEXT, false);
         g.fill(left, top + 175, right, top + 176, 0xFF36404D);
 
         if (hotbar != null) {
             g.text(font, "快捷栏", left, top + 157, MUTED, false);
             supplies(g, piston, left + 36, settings.automatic ? 2 : 1, settings.automatic);
             if (settings.automatic) supplies(g, lever, left + 116, 1, false);
+        } else if (!settings.saveFailed) {
+            g.text(font, "设置会自动保存", left, top + 157, MUTED, false);
         }
         String total = "累计 " + settings.successes + " 块";
         g.text(font, total, right - font.width(total), top + 157, ACCENT, false);

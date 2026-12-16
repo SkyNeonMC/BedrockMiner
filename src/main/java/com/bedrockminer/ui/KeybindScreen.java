@@ -2,6 +2,7 @@ package com.bedrockminer.ui;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 
@@ -9,8 +10,8 @@ final class KeybindScreen extends MinerPanel {
     private KeyMapping listening;
     private String warning;
 
-    KeybindScreen() {
-        super(true);
+    KeybindScreen(Screen parent) {
+        super(parent, true);
     }
 
     @Override

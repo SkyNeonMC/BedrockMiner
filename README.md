@@ -2,11 +2,11 @@
 
 Minecraft Java 版 **26.3** 的 Fabric 客户端模组。在生存模式下从上方破除**末地传送门框架**和**基岩**。空门框与插入末影之眼的门框都支持，可以与基岩混合点选。
 
-[下载 2.0.0 客户端 JAR](https://github.com/SkyNeonMC/BedrockMiner/releases/download/v2.0.0/bedrockminer-2.0.0%2B26.3.jar) · [版本说明](https://github.com/SkyNeonMC/BedrockMiner/releases/tag/v2.0.0) · [浏览源码](src/main/java/com/bedrockminer)
+[下载 2.0.1 客户端 JAR](https://github.com/SkyNeonMC/BedrockMiner/releases/download/v2.0.1/bedrockminer-2.0.1%2B26.3.jar) · [版本说明](https://github.com/SkyNeonMC/BedrockMiner/releases/tag/v2.0.1) · [浏览源码](src/main/java/com/bedrockminer)
 
 ## 安装与使用
 
-1. 使用 Java 25、Minecraft 26.3 和 Fabric Loader 0.20.1 或更新版本。把 `bedrockminer-2.0.0+26.3.jar` 放进客户端实例的 `mods` 目录，替换旧版。服务端无需安装。
+1. 使用 Java 25、Minecraft 26.3 和 Fabric Loader 0.20.1 或更新版本。把 `bedrockminer-2.0.1+26.3.jar` 放进客户端实例的 `mods` 目录，替换旧版。服务端无需安装。
 2. 在快捷栏准备 **3 个普通活塞、1 个拉杆和一把镐**。站在目标旁边，目标正上方留两格空气。
 3. 手持普通活塞，左键点击门框或基岩。瞄准门框本身，中央的传送门方块不属于可选目标。
 4. 保持在交互距离内，等待清理完成。潜行、打开界面或关闭模组可取消整队。提前取消时，已放置的方块需要自行收回。
@@ -19,7 +19,8 @@ Minecraft Java 版 **26.3** 的 Fabric 客户端模组。在生存模式下从�
 
 ## 设置和按键
 
-默认按 **B** 打开面板。升级后使用原先保存的按键。忘记按键时，可在游戏的按键绑定里搜索“末地门框”。
+- **从模组列表打开**　安装 Mod Menu 后，在「模组」中选择 **Bedrock Miner**，点击右上角的滑杆图标「配置」。在主菜单也能修改设置。点击「完成」或按 Esc 返回模组列表。
+- **从游戏内打开**　默认按 **B** 打开面板，无需安装 Mod Menu。升级后使用原先保存的按键。忘记按键时，可在游戏的按键绑定里搜索“末地门框”。
 
 | 操作 | 默认按键 | 作用 |
 | --- | --- | --- |
